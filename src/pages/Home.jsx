@@ -16,9 +16,28 @@ export default function Home() {
                 navigate('/thank-you');
                 return;
             }
-            const data = await api.getItems();
-            setItems(data);
-            setLoading(false);
+            try {
+                console.log('Fetching items...');
+                const data = await api.getItems();
+                console.log('Items received:', data);
+                
+                // Log each item's image URL
+                if (data && data.length > 0) {
+                    data.forEach((item, index) => {
+                        console.log(`Item ${index + 1}:`, {
+                            name: item.name,
+                            image: item.image,
+                            id: item.id
+                        });
+                    });
+                }
+                
+                setItems(data);
+            } catch (error) {
+                console.error('Error loading items:', error);
+            } finally {
+                setLoading(false);
+            }
         };
         load();
     }, [navigate]);
